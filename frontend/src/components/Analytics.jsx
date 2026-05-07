@@ -1,15 +1,24 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { api } from "../api";
 
 export default function Analytics() {
-
   const [data, setData] = useState([]);
   const [title, setTitle] = useState("");
+  const resultsRef = useRef(null); // Ссылка для авто-скролла
 
   const load = async (endpoint, titleText) => {
-    const res = await api.get(`/analytics/${endpoint}`);
-    setData(res.data);
-    setTitle(titleText);
+    try {
+      const res = await api.get(`/analytics/${endpoint}`);
+      setData(res.data);
+      setTitle(titleText);
+      
+      // Плавно прокручиваем к результатам через 100мс (когда данные отрисуются)
+      setTimeout(() => {
+        resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    } catch (err) {
+      console.error("Ошибка загрузки:", err);
+    }
   };
 
   const sections = [
@@ -79,8 +88,9 @@ export default function Analytics() {
         </div>
       ))}
 
+      {/* ОБЛАСТЬ РЕЗУЛЬТАТОВ С МАЯКОМ ДЛЯ СКРОЛЛА */}
       {data.length > 0 && (
-        <>
+        <div ref={resultsRef} className="analytics-results-area">
           <h3 className="analytics-title">{title}</h3>
           <div className="analytics-table-wrapper">
             <table className="data-table">
@@ -102,7 +112,7 @@ export default function Analytics() {
               </tbody>
             </table>
           </div>
-        </>
+        </div>
       )}
     </div>
   );

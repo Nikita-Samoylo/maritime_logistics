@@ -1,37 +1,24 @@
+// backend/routes/booking.js
 const express = require('express');
-const pool = require('../db');
 const router = express.Router();
+const { queryAsRole } = require('../db');
 
 router.post('/', async (req, res) => {
-  const client = await pool.connect();
   const { client_id, voyage_id, cargo_type } = req.body;
+  const role = req.headers['x-user-role'] || 'role_admin';
 
   try {
-    await client.query('BEGIN');
-
-    const booking = await client.query(`
-      INSERT INTO bookings
-      (client_id, voyage_id, booking_ref, booking_cargo_type, booking_status)
-      VALUES ($1,$2,'AUTO',$3,'Confirmed')
+    // Выполняем создание заказа через роль БД
+    const booking = await queryAsRole(role, `
+      INSERT INTO bookings (client_id, booking_ref, booking_cargo_type, booking_status)
+      VALUES ($1, 'BK-' || floor(random()*1000000), $2, 'Confirmed')
       RETURNING booking_id
-    `, [client_id, voyage_id, cargo_type]);
+    `, [client_id, cargo_type]);
 
-    const bookingId = booking.rows[0].booking_id;
-
-    await client.query(`
-      INSERT INTO invoices
-      (booking_id, inv_number, inv_total, inv_currency, inv_status, inv_issue_date)
-      VALUES ($1,'AUTO',1000,'USD','Unpaid',NOW())
-    `, [bookingId]);
-
-    await client.query('COMMIT');
-    res.json({ success: true });
-
+    res.json({ success: true, bookingId: booking.rows[0].booking_id });
   } catch (err) {
-    await client.query('ROLLBACK');
+    console.error(err);
     res.status(500).send(err.message);
-  } finally {
-    client.release();
   }
 });
 
