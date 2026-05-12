@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { NavLink } from "react-router-dom";
 
 const allTables = [
   "countries", "clients", "routes", "vessel_classes", "container_types",
@@ -24,7 +25,7 @@ const roles = [
   { id: 'role_analyst', label: 'Аналитик' }
 ];
 
-export default function Sidebar({ setPage }) {
+export default function Sidebar() {
   const [currentRole, setCurrentRole] = useState(localStorage.getItem('userRole') || 'role_admin');
 
   const handleRoleChange = (e) => {
@@ -40,7 +41,6 @@ export default function Sidebar({ setPage }) {
     <div className="sidebar">
       <h2 className="logo">🚢 LOGISTICS</h2>
 
-      {/* КРАСИВЫЙ СЕЛЕКТОР РОЛЕЙ */}
       <div className="role-selector-container">
         <label className="role-label">Режим доступа</label>
         <select 
@@ -52,19 +52,23 @@ export default function Sidebar({ setPage }) {
         </select>
       </div>
 
-      <button className="nav-btn" onClick={() => setPage("dashboard")}>📊 Dashboard</button>
+      <NavLink to="/dashboard" className="nav-btn">📊 Dashboard</NavLink>
       
       {currentRole !== 'role_port_agent' && (
-        <button className="nav-btn" onClick={() => setPage("analytics")}>📈 Analytics</button>
+        <NavLink to="/analytics" className="nav-btn">📈 Analytics</NavLink>
       )}
 
       <hr className="divider" />
 
       <div style={{ overflowY: 'auto' }}>
         {allTables.map(t => allowedTables.includes(t) && (
-          <button key={t} className="nav-btn" onClick={() => setPage(t)}>
+          <NavLink 
+            key={t} 
+            to={`/table/${t}`} 
+            className="nav-btn"
+          >
             📂 {t.replace(/_/g, ' ')}
-          </button>
+          </NavLink>
         ))}
       </div>
     </div>

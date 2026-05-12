@@ -33,6 +33,9 @@ body {
   border-right: 1px solid #e5e7eb;
   display: flex;
   flex-direction: column;
+  position: sticky; /* Чтобы сайдбар не уезжал при скролле */
+  top: 0;
+  height: 100vh;
 }
 
 .sidebar h2 {
@@ -43,6 +46,8 @@ body {
 }
 
 .nav-btn {
+  display: block;          /* ВАЖНО: чтобы ссылка занимала всю ширину */
+  text-decoration: none;   /* ВАЖНО: убираем подчеркивание ссылки */
   background: transparent;
   border: none;
   padding: 10px 12px;
@@ -52,12 +57,25 @@ body {
   margin-bottom: 6px;
   transition: 0.2s ease;
   text-align: left;
-  color: #374151;
+  color: #4b5563;          /* Цвет текста по умолчанию */
 }
 
-.nav-btn:hover {
+/* СТИЛЬ ДЛЯ АКТИВНОЙ ССЫЛКИ (NavLink добавляет класс .active автоматически) */
+.nav-btn.active {
   background: #eef2ff;
   color: #4f46e5;
+  font-weight: 700;
+}
+
+.nav-btn:hover:not(.active) {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid #f3f4f6;
+  margin: 15px 0;
 }
 
 /* =======================
@@ -67,6 +85,7 @@ body {
 .content {
   flex: 1;
   padding: 40px;
+  overflow-y: auto;
 }
 
 /* =======================
@@ -166,7 +185,7 @@ body {
 }
 
 /* =======================
-   BUTTONS
+   BUTTONS (HTML Tags)
 ======================= */
 
 button {
@@ -213,25 +232,6 @@ button {
 .actions {
   display: flex;
   gap: 8px;
-}.analytics-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.analytics-buttons button {
-  padding: 8px 14px;
-  border-radius: 8px;
-  border: none;
-  background: #4f46e5;
-  color: white;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-.analytics-buttons button:hover {
-  background: #4338ca;
 }
 
 /* ===========================
@@ -391,4 +391,41 @@ html {
 .sort-button:hover {
   background: #4338ca;
   transform: translateY(-1px);
+}
+
+/* Добавьте в конец файла styles.css */
+
+.sortable-header {
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s;
+  position: relative;
+}
+
+.sortable-header:hover {
+  background: #f1f5f9;
+  color: #4f46e5;
+}
+
+.sort-icon {
+  display: inline-block;
+  width: 15px;
+  margin-left: 5px;
+  color: #94a3b8; /* Светло-серый цвет для неактивной сортировки */
+}
+
+.sortable-header:hover .sort-icon {
+  color: #4f46e5;
+}
+
+/* Если колонка активна, делаем иконку ярче */
+th .sort-icon {
+  font-weight: bold;
+}
+
+/* Стили заголовков уже есть, просто убедимся что они не перекрываются */
+.data-table th {
+  padding: 14px;
+  background: #fff;
+  z-index: 10;
 }
