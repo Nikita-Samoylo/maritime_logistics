@@ -27,7 +27,6 @@ const queryAsRole = async (role, sql, params = []) => {
   }
 };
 
-// Экспортируем как ОБЪЕКТ, содержащий две функции
 module.exports = { 
   pool, 
   queryAsRole 

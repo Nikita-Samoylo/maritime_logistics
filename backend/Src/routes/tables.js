@@ -2,10 +2,6 @@ const express = require('express');
 const router = express.Router();
 const { queryAsRole, pool } = require('../db');
 
-//////////////////////////////////////////////////////////
-// ✅ GET — универсальный поиск + фильтр + сортировка
-//////////////////////////////////////////////////////////
-
 router.get('/:table', async (req, res) => {
   const { table } = req.params;
   const role = req.headers['x-user-role'];
@@ -25,7 +21,6 @@ router.get('/:table', async (req, res) => {
     let values = [];
     let index = 1;
 
-    // ✅ Поиск по текстовым колонкам
     if (search) {
       const columnsResult = await queryAsRole(role, `
         SELECT column_name
@@ -44,7 +39,6 @@ router.get('/:table', async (req, res) => {
       }
     }
 
-    // ✅ Фильтрация по полям
     Object.entries(filters).forEach(([key, value]) => {
       values.push(value);
       conditions.push(`"${key}" = $${index++}`);
@@ -54,12 +48,10 @@ router.get('/:table', async (req, res) => {
       query += ` WHERE ${conditions.join(' AND ')}`;
     }
 
-    // ✅ Сортировка
     if (sort) {
       query += ` ORDER BY "${sort}" ${order === 'DESC' ? 'DESC' : 'ASC'}`;
     }
 
-    // ✅ Пагинация
     query += ` LIMIT ${limit} OFFSET ${offset}`;
 
     const result = await queryAsRole(role, query, values);
@@ -70,10 +62,6 @@ router.get('/:table', async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
-
-//////////////////////////////////////////////////////////
-// ✅ СХЕМА ТАБЛИЦЫ
-//////////////////////////////////////////////////////////
 
 router.get('/schema/:table', async (req, res) => {
   const { table } = req.params;
@@ -90,10 +78,6 @@ router.get('/schema/:table', async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
-
-//////////////////////////////////////////////////////////
-// ✅ CREATE
-//////////////////////////////////////////////////////////
 
 router.post('/:table', async (req, res) => {
   const { table } = req.params;
@@ -117,10 +101,6 @@ router.post('/:table', async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
-
-//////////////////////////////////////////////////////////
-// ✅ UPDATE
-//////////////////////////////////////////////////////////
 
 router.put('/:table/:idField/:id', async (req, res) => {
   const { table, idField, id } = req.params;
@@ -146,10 +126,6 @@ router.put('/:table/:idField/:id', async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
-
-//////////////////////////////////////////////////////////
-// ✅ DELETE
-//////////////////////////////////////////////////////////
 
 router.delete('/:table/:idField/:id', async (req, res) => {
   const { table, idField, id } = req.params;

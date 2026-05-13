@@ -9,16 +9,10 @@ export default function App() {
     <BrowserRouter>
       <Layout>
         <Routes>
-          {/* Перенаправление с главной на дашборд */}
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
-          
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/analytics" element={<Analytics />} />
-          
-          {/* Динамический путь для всех таблиц */}
           <Route path="/table/:tableName" element={<TableView />} />
-          
-          {/* Обработка несуществующих путей */}
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </Layout>

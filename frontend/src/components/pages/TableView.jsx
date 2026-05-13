@@ -14,19 +14,16 @@ export default function TableView() {
   const [sortColumn, setSortColumn] = useState("");
   const [sortOrder, setSortOrder] = useState("ASC");
 
-  // ✅ 1. Этот эффект срабатывает ТОЛЬКО при смене таблицы
-  // Он очищает поиск и сортировку, чтобы параметры от старой таблицы не мешали новой
   useEffect(() => {
     setSearch("");
     setSortColumn("");
     setSortOrder("ASC");
     setEditingId(null);
     setForm({});
-    setData([]); // Очищаем данные, чтобы пользователь видел загрузку
-    setSchema([]); // Очищаем заголовки
+    setData([]);
+    setSchema([]);
   }, [tableName]);
 
-  // ✅ 2. Этот эффект срабатывает, когда меняется таблица или параметры сортировки
   useEffect(() => {
     if (tableName) {
       loadTable();
@@ -50,8 +47,6 @@ export default function TableView() {
       setSchema(schemaRes.data);
     } catch (err) {
       console.error("Ошибка загрузки таблицы:", err);
-      // Если случилась ошибка (например, из-за неверной колонки), 
-      // лучше сбросить сортировку совсем
       setSortColumn("");
     }
   };

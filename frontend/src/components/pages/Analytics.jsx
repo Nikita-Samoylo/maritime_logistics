@@ -5,7 +5,7 @@ export default function Analytics() {
   const [data, setData] = useState([]);
   const [title, setTitle] = useState("");
   const [loading, setLoading] = useState(false);
-  const [filterText, setFilterText] = useState(""); // Состояние поиска
+  const [filterText, setFilterText] = useState("");
   const resultsRef = useRef(null);
 
   const [sortConfig, setSortConfig] = useState({ key: null, direction: 'ASC' });
@@ -13,7 +13,7 @@ export default function Analytics() {
   const load = async (endpoint, titleText) => {
     setLoading(true);
     setData([]);
-    setFilterText(""); // Очистка поиска при новом запросе
+    setFilterText("");
     setSortConfig({ key: null, direction: 'ASC' });
     try {
       const res = await api.get(`/analytics/${endpoint}`);
@@ -39,16 +39,13 @@ export default function Analytics() {
     setSortConfig({ key, direction });
   };
 
-  // ✅ Фильтрация + Сортировка
   const processedData = useMemo(() => {
-    // 1. Сначала фильтруем
     let items = data.filter(row => 
       Object.values(row).some(val => 
         String(val).toLowerCase().includes(filterText.toLowerCase())
       )
     );
 
-    // 2. Потом сортируем отфильтрованное
     if (sortConfig.key !== null) {
       items.sort((a, b) => {
         const valA = a[sortConfig.key];
@@ -84,7 +81,6 @@ export default function Analytics() {
         { key: "fleet-location", label: "📍 Дислокация флота" },
         { key: "voyage-available-space", label: "📏 Свободные места (TEU)" },
         { key: "low-speed-vessels", label: "🐢 Скорость < 15 узлов" },
-        { key: "arrivals-next-24h", label: "⚓ Прибытие (24ч)" },
         { key: "crew-list-all", label: "👨‍✈️ Списки экипажей" },
       ]
     },

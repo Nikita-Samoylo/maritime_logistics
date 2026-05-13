@@ -6,7 +6,7 @@ export default function Dashboard() {
   const [views, setViews] = useState([]);
   const [viewData, setViewData] = useState([]);
   const [viewTitle, setViewTitle] = useState("");
-  const [viewSearch, setViewSearch] = useState(""); // Поиск по View
+  const [viewSearch, setViewSearch] = useState("");
 
   const [sortConfig, setSortConfig] = useState({ key: null, direction: 'ASC' });
 
@@ -38,7 +38,7 @@ export default function Dashboard() {
       const res = await api.get(`/dashboard/view/${viewName}`);
       setViewData(res.data);
       setViewTitle(viewName);
-      setViewSearch(""); // Сброс поиска
+      setViewSearch("");
       setSortConfig({ key: null, direction: 'ASC' });
     } catch (err) {
       console.error(err);
@@ -53,7 +53,6 @@ export default function Dashboard() {
     setSortConfig({ key, direction });
   };
 
-  // ✅ Обработка данных (Поиск + Сортировка)
   const processedViewData = useMemo(() => {
     let items = viewData.filter(row => 
       Object.values(row).some(val => 
@@ -113,7 +112,6 @@ export default function Dashboard() {
         <div style={{ marginTop: "30px" }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
             <h3 style={{ margin: 0 }}>{viewTitle}</h3>
-            {/* ✅ Поиск по View */}
             <input 
               className="search-input"
               placeholder="Поиск в представлении..."

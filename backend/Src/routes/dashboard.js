@@ -2,7 +2,6 @@ const express = require('express');
 const router = express.Router();
 const { queryAsRole } = require('../db');
 
-// Главный дашборд (статистика)
 router.get('/', async (req, res) => {
   const role = req.headers['x-user-role'] || 'role_analyst';
 
@@ -25,7 +24,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// ✅ Новый маршрут — получить доступные VIEW
 router.get('/views', async (req, res) => {
   const role = req.headers['x-user-role'] || 'role_analyst';
 
@@ -51,7 +49,6 @@ router.get('/views', async (req, res) => {
   res.json(available);
 });
 
-// ✅ Получить данные конкретного VIEW
 router.get('/view/:name', async (req, res) => {
   const role = req.headers['x-user-role'];
   const viewName = req.params.name;
